@@ -22,7 +22,7 @@ class TheInternetWorld extends World {
         this.securePage = new SecurePage(this.page);
     }
 }
-//hook
+
 After(async function (this: TheInternetWorld, scenario: ITestCaseHookParameter) {
     if (this.page) {
         const traceFileName = scenario.pickle.name.replace(/\s+/g, '-').toLowerCase();

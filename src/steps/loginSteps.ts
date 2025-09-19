@@ -22,3 +22,11 @@ Then("I should be redirected to secure area with flash message {string}", async 
     expect(uiMessage).toContain(flashMessage)
 })
 
+
+Then("I should not be redirected to secure area with flash message {string}", async function(this:TheInternetWorld, flashMessage:string){
+    const uiMessage = await this.loginPage.getFlashMessageText()
+    expect(uiMessage).toContain(flashMessage)
+
+    await expect(this.page).not.toHaveURL(/.*secure/);
+})
+
